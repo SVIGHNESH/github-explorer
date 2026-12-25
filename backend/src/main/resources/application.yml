@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: github-explorer
+  cache:
+    type: caffeine
+    cache-names: profiles
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=5m
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 10s
+
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+
+github:
+  base-url: https://api.github.com
+  # Optional. Raises GitHub's limit from 60 to 5000 requests per hour.
+  token: ${GITHUB_TOKEN:}
+  # 100 repositories per page.
+  max-repo-pages: 3
